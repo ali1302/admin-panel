@@ -1,0 +1,15 @@
+# Apache (Hostinger shared): serve Vite/React SPA from static hosting.
+# Copy with dist/ — Vite places public/ files at dist root.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Pass /api/* and /health requests to Node.js — do NOT serve index.html for these
+  RewriteRule ^api/ - [L]
+  RewriteRule ^health$ - [L]
+
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
